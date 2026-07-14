@@ -1,0 +1,63 @@
+2. # Write a program that:
+# Has a predefined dictionary of groceries with prices.
+
+# Lets the user "add" items by typing their names.
+# For each valid item, asks for the quantity.
+# Keeps adding to the cart until the user types "checkout".
+# Displays a final bill: each item, quantity, subtotal, and total.
+
+# Grocery items and their prices
+
+grocery = {
+    "apple": 2,
+    "banana": 1,
+    "milk": 3,
+    "bread": 2,
+    "egg": 5,
+    "tomato": 2.5
+}
+
+# This will store what the user adds
+cart = {}
+
+# Keep asking the user for items
+
+while True:
+    item = input("Enter item name (or type 'checkout' to finish): ").lower()
+
+# Stop when user types checkout
+    if item == "checkout":
+        break
+
+    # Check if the item exists in our list
+    if item in grocery:
+        qty = int(input("Enter quantity: "))
+
+        # If item already added before, just increase quantity
+        if item in cart:
+            cart[item] += qty
+        else:
+            cart[item] = qty
+    else:
+        print("Item not available")
+
+# Show final bill
+print("\nFinal Bill")
+
+total = 0
+
+# This loop goes through all items in the cart
+for item in cart:
+    price = grocery[item]
+    qty = cart[item]
+    subtotal = price * qty
+
+    # Show each item with quantity and subtotal
+    print(f"{item} | Qty: {qty} | Subtotal: {subtotal}")
+
+    total += subtotal
+
+# Show total price
+print("Total:", total)
+
+# This program lets a user add grocery items, stores them in a cart, and calculates the total bill at the end

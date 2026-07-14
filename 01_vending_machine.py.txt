@@ -1,0 +1,52 @@
+#QUESTION #1)
+
+# Build a program that:
+# Displays a list of snacks and drinks with item numbers and prices.
+# Ask the user to choose items by number in a loop.
+#  Keeps track of selected items and their prices.
+# Ends when the user types "done".
+# Finally prints a receipt showing: List of selected items with prices and total cost
+
+# Displays a list of snacks and drinks with item numbers and prices.
+# Menu of snacks and drinks with item numbers and prices
+menu_snacks_drinks = {
+    1: {"name": "Snickers", "price": 2.50},
+    2: {"name": "Coca Cola", "price": 3.00},
+    3: {"name": "Pepsi", "price": 3.25},
+    4: {"name": "Kit Kat", "price": 2.25},
+    5: {"name": "Water", "price": 1.00},
+    6: {"name": "Chips", "price": 3.50}
+}
+
+print("Menu List:")
+for number, info in menu_snacks_drinks.items():
+    print(f"{number}. {info['name']} - ${info['price']:.2f}")
+
+# Ask the user to choose items by number in a loop.
+
+Choices = []
+total_cost = 0
+
+while True:
+    choice = input("Enter item number (or 0 to stop): ")
+    choice = int(choice)
+
+    if choice == 0:
+        print("You stopped selecting items.")
+        break
+
+    if choice in menu_snacks_drinks:
+        item = menu_snacks_drinks[choice]
+        Choices.append(item)
+        total_cost += item['price']
+        print(f"You selected: {item['name']} - ${item['price']:.2f}")
+    else:
+        print("Invalid item number. Try again.")
+
+print("\nReceipt:")
+for item in Choices:
+    print(f"{item['name']} - ${item['price']:.2f}")
+
+print(f"Total cost: ${total_cost:.2f}")
+
+#Receipt: Snickers - $2.50, Pepsi - $3.25, Chips - $3.50; Total cost: $9.25

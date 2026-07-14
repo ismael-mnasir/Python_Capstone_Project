@@ -1,0 +1,48 @@
+#QUESTION #5)
+# Create a basic quiz game that:
+# •	Contains a list of 5–10 questions stored in a dictionary (or list of dictionaries [{}, {}] ).
+# •	Ask the user each question and records their answers.
+# •	At the end, displays:
+# o	 The user's score (e.g., 7/10)
+# o	Correct answers for any questions they got wrong
+
+
+# Quiz Questions
+questions = [
+    {"question": "Which basketball club won 2026 NBA Championship?", "answer": "New York Knicks"},
+    {"question": "What is 5 + 7?", "answer": "12"},
+    {"question": "Which planet is known as the Red Planet?", "answer": "Mars"},
+    {"question": "What is the largest ocean on Earth?", "answer": "Pacific"},
+    {"question": "Who wrote Romeo and Juliet?", "answer": "Shakespeare"}
+]
+
+score = 0
+wrong_answers = []
+
+# Ask questions
+for q in questions:
+    user_answer = input(q["question"] + " ")
+
+    if user_answer.strip().lower() == q["answer"].lower():
+        score += 1
+    else:
+        wrong_answers.append({
+            "question": q["question"],
+            "your_answer": user_answer,
+            "correct_answer": q["answer"]
+        })
+
+# Display results
+print("\nQuiz Complete!")
+print("----------------")
+print(f"Your score: {score}/{len(questions)}")
+
+# Show incorrect answers
+if wrong_answers:
+    print("\nQuestions you got wrong:")
+    for item in wrong_answers:
+        print(f"\nQuestion: {item['question']}")
+        print(f"Your answer: {item['your_answer']}")
+        print(f"Correct answer: {item['correct_answer']}")
+else:
+    print("\nExcellent! You got all questions correct.")
